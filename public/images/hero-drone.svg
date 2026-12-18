@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#496b72" stop-opacity=".34"/><stop offset=".56" stop-color="#182327" stop-opacity=".16"/><stop offset="1" stop-color="#050606" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="482" y1="330" x2="923" y2="628" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F5F1"/><stop offset=".18" stop-color="#AEB7B7"/><stop offset=".51" stop-color="#343D3E"/><stop offset=".78" stop-color="#171D1F"/><stop offset="1" stop-color="#899294"/></linearGradient>
+ <linearGradient id="arm" x1="360" y1="328" x2="1044" y2="523" gradientUnits="userSpaceOnUse"><stop stop-color="#252D2F"/><stop offset=".48" stop-color="#D8DEDB"/><stop offset="1" stop-color="#30383A"/></linearGradient>
+ <linearGradient id="glass" x1="656" y1="507" x2="744" y2="633" gradientUnits="userSpaceOnUse"><stop stop-color="#A5E3E7"/><stop offset=".35" stop-color="#294B53"/><stop offset="1" stop-color="#0B1114"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="35"/></filter>
+ <filter id="shadow" x="224" y="267" width="964" height="476" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<ellipse cx="700" cy="488" rx="618" ry="380" fill="url(#halo)"/>
+<ellipse cx="707" cy="656" rx="379" ry="42" fill="#83BFC3" opacity=".12" filter="url(#blur)"/>
+<path d="m425 402 187 54 177-7 191-69 29 30-180 127-104 50-132-11-122-53-162-91 116-30Z" fill="#000" opacity=".63" filter="url(#shadow)"/>
+<!-- arms -->
+<path d="m613 434-229-98-137 36 251 145M776 430l230-111 141 38-257 157M612 492l-217 70-118-40 240-89M779 483l226 92 130-40-251-104" stroke="url(#arm)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m613 434-229-98-137 36 251 145M776 430l230-111 141 38-257 157M612 492l-217 70-118-40 240-89M779 483l226 92 130-40-251-104" stroke="#F3F4EF" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+<!-- prop housings -->
+<g fill="#161D1F" stroke="#768183" stroke-width="2"><ellipse cx="247" cy="372" rx="37" ry="17"/><ellipse cx="1147" cy="357" rx="37" ry="17"/><ellipse cx="277" cy="522" rx="36" ry="17"/><ellipse cx="1135" cy="535" rx="36" ry="17"/></g>
+<g stroke="#A6B1B1" stroke-opacity=".5" stroke-width="3"><path d="M211 365c-42-25-94-28-129-9 38 23 80 32 128 26M283 363c42-26 93-30 129-12-39 25-81 34-129 29M244 357c-8-40 1-75 24-103 13 39 12 74-4 109M1111 351c-43-26-95-29-131-10 39 24 81 32 130 27M1183 349c42-25 94-29 129-10-38 24-80 33-129 28M1144 343c-8-40 1-75 23-103 14 39 13 74-3 109M241 507c-41-26-92-30-127-11 38 25 79 34 127 29M313 505c42-25 93-28 128-9-39 23-80 32-129 27M274 499c-8-39 1-74 24-102 13 39 12 73-4 108M1099 520c-42-26-94-30-129-11 39 24 80 33 129 28M1171 518c42-26 94-29 129-10-39 24-81 33-129 28M1132 512c-8-40 1-75 24-103 13 39 12 74-4 109"/></g>
+<!-- main fuselage -->
+<path d="m536 410 111-68q45-26 91-2l126 70q22 12 18 36l-14 90q-4 25-29 34l-91 34q-29 11-58 0l-131-50q-23-9-27-34l-13-78q-4-21 17-32Z" fill="url(#body)" stroke="#E0E4E0" stroke-opacity=".56" stroke-width="2"/>
+<path d="m535 410 163 80q22 11 45 2l139-84M551 514l148-24q22-3 44 7l112 73" stroke="#F5F6F1" stroke-opacity=".3" stroke-width="2"/>
+<path d="m662 494 56 14 23 61-28 42-59-22-19-57 27-38Z" fill="url(#glass)" stroke="#C7E8E7" stroke-opacity=".58" stroke-width="2"/>
+<circle cx="708" cy="533" r="18" fill="#101719" stroke="#A8D6D8" stroke-width="2"/><circle cx="708" cy="533" r="8" fill="#90D9DF" opacity=".85"/>
+<path d="m558 425 53-32m204 11 42 26M558 518l64 25m208 43 30-17" stroke="#F9FFFF" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="529" cy="421" r="4" fill="#D7F7FB"/><circle cx="850" cy="416" r="4" fill="#D7F7FB"/>
+<path d="M658 649h98" stroke="#8CE0E4" stroke-opacity=".4" stroke-width="2"/>
+</svg>

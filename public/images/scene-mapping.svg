@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" fill="none">
+<defs><linearGradient id="sky" x1="600" y1="0" x2="600" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#192a2b"/><stop offset="1" stop-color="#090b0c"/></linearGradient><radialGradient id="glow"><stop stop-color="#96b9b1" stop-opacity=".2"/><stop offset="1" stop-color="#96b9b1" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v740H0z"/><ellipse cx="840" cy="245" rx="430" ry="260" fill="url(#glow)"/>
+<path d="M0 380 181 325l164 54 130-160 176 141 165-124 145 91 121-92 118 83v422H0Z" fill="#263333"/><path d="M0 464 1200 370M0 548 1200 454M0 632 1200 538M0 716 1200 622M151 740 260 342m130 398 65-413m135 413 21-430m176 430-26-421m175 421-78-407m220 407-126-380" stroke="#a6c7bb" stroke-opacity=".19" stroke-width="2"/><path d="M100 588c205-102 394-137 588-142 143-4 297-44 421-135" stroke="#b0ded0" stroke-opacity=".72" stroke-width="2" stroke-dasharray="7 10"/><path d="M600 370 830 220v300L600 370Z" stroke="#d1ebe1" stroke-opacity=".35"/><circle cx="600" cy="370" r="12" fill="#c2e5d7"/>
+<path d="M67 72h34m-34 0v34m1066-34h-34m34 0v34M67 668h34m-34 0v-34m1066 34h-34m34 0v-34" stroke="#96b9b1" stroke-opacity=".48" stroke-width="2"/>
+<text x="78" y="112" fill="#F4F4EF" fill-opacity=".65" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">ALTREE / FIELD VIEW</text><text x="78" y="650" fill="#F4F4EF" fill-opacity=".45" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">LOW-ALTITUDE INTELLIGENCE</text>
+</svg>
