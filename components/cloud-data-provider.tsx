@@ -11,11 +11,11 @@ export type SiteInfo = {
   author_photo?: string; author_name?: string; author_intro?: string;
 };
 type ShopProduct = { id: string; category: string; name: string; price: string; selling: string; scene: string; image: string; sort_order: number };
-type DataContextValue = { products: Product[]; shopProducts: ShopProduct[]; solutions: Solution[]; siteInfo: SiteInfo | null; loading: boolean; error: string | null };
+type DataContextValue = { products: Product[]; shopProducts: ShopProduct[]; solutions: Solution[]; siteInfo: SiteInfo | null; loading: boolean; error: boolean };
 const DataContext = createContext<DataContextValue | null>(null);
 
 export function CloudDataProvider({ children }: { children: ReactNode }) {
-  const [value, setValue] = useState<DataContextValue>({ products: [], shopProducts: [], solutions: [], siteInfo: null, loading: true, error: null });
+  const [value, setValue] = useState<DataContextValue>({ products: [], shopProducts: [], solutions: [], siteInfo: null, loading: true, error: false });
   useEffect(() => {
     let active = true;
     async function load() {
@@ -36,11 +36,14 @@ export function CloudDataProvider({ children }: { children: ReactNode }) {
         setValue({
           products: productRows.map((row) => ({ id: String(row.id), name: String(row.name), category: String(row.category), categoryLabel: String(row.category_label ?? row.category), tagline: String(row.tagline ?? ""), description: String(row.description ?? ""), image: String(row.image ?? ""), applications: String(row.applications ?? ""), featured: Boolean(row.featured), isPublished: Boolean(row.is_published), specs: Array.isArray(row.specs) ? row.specs as Product["specs"] : [] })),
           shopProducts: shopRows.map((row) => ({ id: String(row.id), category: String(row.category), name: String(row.name), price: String(row.price), selling: String(row.selling), scene: String(row.scene), image: String(row.image), sort_order: Number(row.sort_order ?? 0) })),
-          solutions: (solutionRes.data ?? []) as Solution[], siteInfo: ((infoRes.data ?? [])[0] as SiteInfo | undefined) ?? null, loading: false, error: null,
+          solutions: (solutionRes.data ?? []) as Solution[], siteInfo: ((infoRes.data ?? [])[0] as SiteInfo | undefined) ?? null, loading: false, error: false,
         });
       } catch (error) {
+        // CloudBase remains the primary data source. The public site silently falls
+        // back to its built-in content so a temporary database/network failure does
+        // not expose a technical error message to visitors.
         console.error("CloudBase data load failed", error);
-        if (active) setValue((current) => ({ ...current, loading: false, error: "暂时无法读取云端内容，请检查 CloudBase 表、RLS 策略与网络配置。" }));
+        if (active) setValue((current) => ({ ...current, loading: false, error: true }));
       }
     }
     void load();
@@ -56,4 +59,3 @@ export function useCloudData() {
   if (!value) throw new Error("useCloudData must be used inside CloudDataProvider");
   return value;
 }
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { useCloudData } from "@/components/cloud-data-provider";
@@ -15,7 +15,7 @@ const values = [
 ];
 
 export default function AboutPage() {
-  const { siteInfo, loading, error } = useCloudData();
+  const { siteInfo, loading } = useCloudData();
   const company = siteInfo ?? { company_intro: "", vision: "", email: "", phone: "", address: "" };
   return (
     <div className="inner-page about-page">
@@ -49,7 +49,7 @@ export default function AboutPage() {
         </section>
       )}
       <section className="contact-section section-pad" id="contact">
-        {loading && <p>正在读取公司信息…</p>}{error && <p role="status">{error}</p>}
+        {loading && <p>正在读取公司信息…</p>}
         <div className="contact-section__intro"><Eyebrow>CONTACT ALTREE</Eyebrow><h2>让我们开始<br /><span>一次对话。</span></h2><p>无论是产品咨询、行业合作，还是低空应用的想法，欢迎与我们联系。</p>
           <div className="contact-details"><a href={`mailto:${company.email}`}><span>电子邮箱</span>{company.email}<ArrowUpRight /></a><a href={`tel:${company.phone.replaceAll(" ", "")}`}><span>联系电话</span>{company.phone}<ArrowUpRight /></a><div><span>办公地点</span>{company.address}</div></div>
         </div>
