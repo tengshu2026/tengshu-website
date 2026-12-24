@@ -1,16 +1,65 @@
-﻿"use client";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { useRef, useState } from "react";
 import { useCloudData } from "@/components/cloud-data-provider";
-import { ArrowRight } from "@/components/site-elements";
-export function HeroBanner() {
+import { ArrowRight, ArrowUpRight } from "@/components/site-elements";
+import styles from "@/components/home-sky.module.css";
+
+export function HeroBanner({ motionEnabled, onToggleMotion, systemReducedMotion }: {
+  motionEnabled: boolean;
+  onToggleMotion: () => void;
+  systemReducedMotion: boolean;
+}) {
   const { siteInfo } = useCloudData();
   const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref);
+  const [imageFailed, setImageFailed] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 94]);
-  const productY = useTransform(scrollYProgress, [0, 1], [0, 46]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  return <section className="hero" ref={ref}><motion.div className="hero__ambient" style={{ y: backgroundY }} aria-hidden="true" /><div className="hero__cloud hero__cloud--one" aria-hidden="true" /><div className="hero__cloud hero__cloud--two" aria-hidden="true" /><div className="hero__light-trail" aria-hidden="true" /><div className="hero__grid" aria-hidden="true" /><motion.div className="hero__copy" style={{ y: textY }}><motion.div className="hero__eyebrow" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .15 }}><span /> LOW ALTITUDE. NEW POSSIBILITIES.</motion.div><motion.h1 initial={{ opacity: 0, y: 35, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, delay: .3, ease: [0.22, 1, 0.36, 1] }}>{(siteInfo?.home_slogan ?? "让低空，\n连接更多可能。").split("\n").map((line) => <span key={line}>{line}</span>)}</motion.h1><motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .65 }}>{siteInfo?.home_intro ?? ""}</motion.p><motion.div className="hero__actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .85 }}><Link className="button button--light" href="/products">探索产品 <ArrowRight /></Link><Link className="text-link" href="/solutions">发现行业方案 <span>↗</span></Link></motion.div></motion.div><motion.div className="hero__product" style={{ y: productY }} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 2.2, delay: .15, ease: [0.2, 0.7, 0.2, 1] }}><Image src="https://images.pexels.com/photos/1757697/pexels-photo-1757697.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="无人机掠过云雾山脊的航拍实景" fill priority sizes="100vw" /></motion.div><div className="hero__index"><span>01</span><i /> <span>06</span></div><div className="hero__scroll"><span>SCROLL TO EXPLORE</span><i /></div><div className="hero__side-label">ALTREE FLIGHT SYSTEMS</div></section>;
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -65]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const slogan = siteInfo?.home_slogan?.trim() || "向天空，\n看见新可能。";
+
+  return (
+    <section className={styles.hero} ref={ref} aria-labelledby="sky-heading" data-playing={motionEnabled && visible}>
+      <div className={styles.heroWash} aria-hidden="true" />
+      <div className={styles.heroCloud} aria-hidden="true" />
+      <div className={styles.heroWatermark} aria-hidden="true">AIR.</div>
+      <motion.div className={styles.heroVisual} style={{ y: motionEnabled ? imageY : 0 }}>
+        <div className={styles.heroPhoto}>
+          <Image
+            src={imageFailed ? "/images/hero-drone.svg" : "https://images.pexels.com/photos/1757697/pexels-photo-1757697.jpeg?auto=compress&cs=tinysrgb&w=1800"}
+            alt={imageFailed ? "无人机飞行概念示意" : "无人机在明亮天空中飞行的实景照片"}
+            fill sizes="(max-width: 760px) 100vw, 65vw" preload
+            onError={() => setImageFailed(true)}
+          />
+        </div>
+      </motion.div>
+      <svg className={styles.heroFlightLine} viewBox="0 0 1000 700" fill="none" aria-hidden="true">
+        <path className={styles.flightLineBase} d="M50 540C180 690 940 580 900 290C870 70 370 110 320 330" />
+        <path className={styles.flightLineDraw} pathLength="1" d="M50 540C180 690 940 580 900 290C870 70 370 110 320 330" />
+        <circle cx="320" cy="330" r="5" fill="currentColor" />
+        <circle cx="320" cy="330" r="12" stroke="currentColor" opacity=".25" />
+      </svg>
+      <motion.div className={styles.heroCopy} style={{ y: motionEnabled ? copyY : 0 }}>
+        <div className={styles.kicker}><span className={styles.statusDot} /> ALTREE · A NEW PERSPECTIVE</div>
+        <h1 id="sky-heading">{(slogan.includes("\n") ? slogan : slogan.replace(/([，,])\s*/, "$1\n")).split("\n").filter(Boolean).map((line, i) => <span key={`${i}-${line}`}>{line}</span>)}</h1>
+        <p>{siteInfo?.home_intro?.trim() || "从一场轻盈的飞行开始，让视野更远，让连接更近。腾树科技，探索低空与真实世界的更多可能。"}</p>
+        <div className={styles.heroActions}>
+          <Link className={styles.primaryLink} href="/products">探索飞行产品 <ArrowUpRight /></Link>
+          <a className={styles.quietLink} href="#business">发现行业应用 <ArrowRight /></a>
+        </div>
+      </motion.div>
+      <div className={styles.flightNote} aria-hidden="true"><span className={styles.noteMark}>↗</span><div>换个视角，世界更开阔。<small>A LITTLE HIGHER. A LOT MORE POSSIBLE.</small></div></div>
+      <div className={styles.heroBottom}>
+        <a href="#business" className={styles.scrollLink}><span>↓</span> 向下探索 <small>SCROLL TO DISCOVER</small></a>
+        <span className={styles.heroCredit}>{imageFailed ? "飞行概念示意" : "飞行场景示意 · 非腾树产品实拍"}</span>
+        <button className={styles.motionToggle} onClick={onToggleMotion} disabled={systemReducedMotion} aria-pressed={motionEnabled} aria-label={systemReducedMotion ? "已跟随系统减少动态效果" : motionEnabled ? "暂停页面动态" : "开启页面动态"}>
+          <span aria-hidden="true">{motionEnabled ? "Ⅱ" : "▷"}</span>{systemReducedMotion ? "静态浏览" : motionEnabled ? "暂停动态" : "开启动态"}
+        </button>
+      </div>
+    </section>
+  );
 }
